@@ -1,0 +1,165 @@
+/* Base Navigation Styles */
+.navbar {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: none;
+    position: relative;
+    z-index: 1000;
+  }
+  
+  .logo {
+    font-size: 20px;
+    margin: 0;
+    z-index: 1001;
+    order: 1; /* Logo first */
+  }
+  
+  .logo a {
+    text-decoration: none;
+  }
+  
+  /* Desktop Navigation */
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    order: 2; /* Nav links second (on desktop) */
+  }
+  
+  .nav-links li {
+    list-style: none;
+  }
+  
+  .nav-links a,
+  .nav-links a:visited,
+  .nav-links a:link {
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #9C9471 !important; /* Blue-gold hover color - !important to override inline styles */
+  }
+  
+  /* Hamburger Menu - Hidden on Desktop */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+    gap: 5px;
+    order: 3; /* Hamburger last (will replace nav-links on mobile) */
+  }
+  
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: currentColor;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+  }
+  
+  /* Hamburger Animation */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+  }
+  
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+  
+  /* Mobile Navigation - 768px and below */
+  @media (max-width: 768px) {
+    .navbar {
+      height: 60px;
+    }
+  
+    /* Hide desktop nav links */
+    .nav-links {
+      display: none;
+    }
+  
+    /* Show Hamburger on the right */
+    .hamburger {
+      display: flex;
+      margin-left: auto; /* Pushes to the right */
+    }
+  
+    /* Mobile Menu Slide-in */
+    .nav-links {
+      display: flex; /* Re-enable for mobile menu */
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 70%;
+      max-width: 300px;
+      height: 100vh;
+      background-color: rgba(22, 22, 22, 0.98);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      padding: 40px 20px;
+      transition: right 0.3s ease;
+      z-index: 999;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    }
+  
+    .nav-links.active {
+      right: 0;
+    }
+  
+    .nav-links li {
+      width: 100%;
+      text-align: center;
+    }
+  
+    .nav-links a {
+      display: block;
+      padding: 12px 20px;
+      font-size: 16px;
+      color: #f5f4f2 !important;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+  
+    .nav-links a:hover {
+      background-color: rgba(156, 148, 113, 0.2);
+      color: #9C9471 !important;
+    }
+  }
+  
+  /* Extra Small Mobile - 480px and below */
+  @media (max-width: 480px) {
+    .logo {
+      font-size: 16px;
+    }
+  
+    .hamburger span {
+      width: 22px;
+      height: 2.5px;
+    }
+  
+    .nav-links {
+      width: 80%;
+      gap: 25px;
+    }
+  
+    .nav-links a {
+      font-size: 15px;
+      padding: 10px 15px;
+    }
+  }

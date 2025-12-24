@@ -1,0 +1,412 @@
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  font-family: 'Josefin Sans', sans-serif;
+}
+
+/* ----- SECTION 1 ----- */
+.home-container {
+  background-image: url('./assets/ombreDark.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-container * {
+  margin: 0;
+}
+
+.home-content {
+  margin-top: 40px;
+  width: 100%;
+}
+
+.home-content h1 {
+  padding-left: 50px;
+  padding-top: 50px;
+  font-size: 30px;
+  color: #f5f4f2;
+}
+
+.logo1 {
+  display: flex;
+  justify-content: space-between;
+  width: 96%;
+  color: #f5f4f2;
+  font-size: 120px;
+  padding-left: 20px;
+  padding-right: 20px;
+  position: absolute;
+  bottom: 20px;
+}
+
+/* ----- SECTION 2 ----- */
+.section-two {
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #4665ec;
+  padding-top: 70px;
+  padding-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  color: #f5f4f2;
+}
+
+/* Two-column wrapper */
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 80%;
+  margin: 60px auto 0;
+  gap: 40px;
+}
+
+/* Left column (images) */
+.inner .left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inner .left-col h1 {
+  margin-top: 0px;
+  font-size: 70px;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+.inner .left-col img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.inner .right-col {
+  margin-top: 100px;
+}
+
+/* Right column (text) */
+.inner .right-col p {
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.headshot-img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.download-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: #f5f4f2;
+  color: #4665ec;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: center;
+}
+
+.download-btn:hover {
+  background-color: #99AAF2;
+  transform: translateY(-2px);
+}
+
+.left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ----- UNIVERSITY EXPERIENCES ----- */
+.university-info {
+  padding-top: 70px;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.university-info h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #f5f4f2;
+  padding-left: 50px;
+}
+
+.intro-paragraph {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #f5f4f2;
+  margin-bottom: 30px;
+  max-width: 900px;
+  padding-left: 80px;
+}
+
+.subsection-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #f5f4f2;
+  margin: 30px 0 20px 0;
+  padding-left: 50px;
+}
+
+.experience {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(245, 244, 242, 0.3);
+  padding-left: 50px;
+}
+
+.experience:last-child {
+  border-bottom: none;
+}
+
+.experience-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.experience-header h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5f4f2;
+  margin: 0;
+}
+
+.experience-header .date {
+  font-size: 15px;
+  color: #f5f4f2;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.role {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #f5f4f2;
+  padding-left: 20px;
+}
+
+.role-date {
+  font-size: 14px;
+  color: #f5f4f2;
+  font-weight: 400;
+  font-style: italic;
+  margin-left: 10px;
+}
+
+.sub-role {
+  margin: 10px auto;
+}
+
+.experience ul {
+  list-style-type: disc;
+  padding-left: 0;
+  margin: 8px auto 0 auto;
+  display: inline-block;
+  text-align: left;
+}
+
+.experience ul li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #f5f4f2;
+  margin-bottom: 6px;
+  margin-left: 60px;
+}
+
+/* ===== MOBILE RESPONSIVE STYLES ===== */
+
+/* Tablets and smaller (768px and below) */
+@media (max-width: 768px) {
+  /* Section 1 - Hero */
+
+  .home-content h1 {
+    font-size: 22px;
+    padding-left: 20px;
+    padding-top: 30px;
+  }
+
+  .logo1 {
+    font-size: 50px;
+    bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* Section 2 - About */
+  .inner {
+    grid-template-columns: 1fr;
+    width: 90%;
+    margin: 30px auto 0;
+    gap: 30px;
+  }
+
+  .inner .left-col h1 {
+    font-size: 40px;
+    text-align: center;
+  }
+
+  .inner .right-col {
+    margin-top: 0;
+  }
+
+  .inner .right-col p {
+    text-align: left;
+    font-size: 15px;
+  }
+
+  .headshot-img {
+    max-width: 300px;
+  }
+
+  /* University Experiences */
+  .university-info {
+    width: 90%;
+    padding-top: 40px;
+  }
+
+  .university-info h2 {
+    font-size: 26px;
+    padding-left: 20px;
+  }
+
+  .intro-paragraph {
+    font-size: 15px;
+    padding-left: 30px;
+  }
+
+  .subsection-title {
+    font-size: 20px;
+    padding-left: 20px;
+  }
+
+  .experience {
+    padding-left: 20px;
+  }
+
+  .experience-header {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .experience ul li {
+    margin-left: 30px;
+    font-size: 14px;
+  }
+
+  .role {
+    padding-left: 10px;
+  }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+  /* Section 1 - Hero */
+
+  .logo {
+    font-size: 18px;
+  }
+
+
+  .home-content h1 {
+    font-size: 18px;
+    padding-left: 15px;
+    padding-top: 20px;
+    line-height: 1.4;
+  }
+
+  .logo1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+  }
+
+  /* Section 2 - About */
+  .section-two {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .inner {
+    width: 95%;
+    margin: 20px auto 0;
+  }
+
+  .inner .left-col h1 {
+    font-size: 32px;
+  }
+
+  .inner .right-col p {
+    font-size: 14px;
+  }
+
+  .headshot-img {
+    max-width: 250px;
+  }
+
+  .download-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  /* University Experiences */
+  .university-info {
+    width: 95%;
+    padding-top: 30px;
+  }
+
+  .university-info h2 {
+    font-size: 22px;
+    padding-left: 15px;
+  }
+
+  .intro-paragraph {
+    padding-left: 20px;
+    font-size: 14px;
+  }
+
+  .subsection-title {
+    font-size: 18px;
+    padding-left: 15px;
+  }
+
+  .experience {
+    padding-left: 15px;
+  }
+
+  .experience-header h4 {
+    font-size: 16px;
+  }
+
+  .experience-header .date {
+    font-size: 13px;
+  }
+
+  .experience ul li {
+    margin-left: 20px;
+    font-size: 13px;
+  }
+
+  .role {
+    font-size: 14px;
+    padding-left: 5px;
+  }
+
+  .role-date {
+    font-size: 12px;
+  }
+}

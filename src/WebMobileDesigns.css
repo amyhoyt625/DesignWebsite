@@ -1,0 +1,306 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  font-family: 'Josefin Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* main container */
+.mobile-container { 
+  background-color: #161616;
+  color: #f5f4f2;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.mobile-container * {
+  margin: 0;
+}
+
+/* content wrapper */
+.mobile-content {
+  margin-top: 40px;
+  width: 100%;
+  padding: 0 40px;
+}
+
+.mobile-content h1 {
+  padding-top: 50px;
+  padding-bottom: 50px;
+  padding-left: 10px;
+  font-size: 30px;
+  color: #f5f4f2;
+}
+
+/* Custom Grid Layout - 3 columns */
+.custom-grid {
+  display: flex;
+  gap: 50px;
+  padding: 0 10px 150px 10px;
+}
+
+/* Column 1 - 2/5 width */
+.column-1 {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* Column 2 - 2/5 width */
+.column-2 {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* Column 3 - 1/5 width */
+.column-3 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* Web items - horizontal/landscape */
+.web-item {
+  display: block;
+  width: 100%;
+  background-color: #f5f4f2;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.web-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 8px 8px 20px #4665ec;
+}
+
+.web-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Web items - vertical layout */
+.web-item-vertical {
+  display: block;
+  width: 100%;
+  background-color: #f5f4f2;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.web-item-vertical:hover {
+  transform: translateY(-5px);
+  box-shadow: 8px 8px 20px #4665ec;
+}
+
+.web-item-vertical img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile items - side by side pair */
+.mobile-pair {
+  display: flex;
+  gap: 60px;
+  width: 100%;
+}
+
+.mobile-item {
+  display: block;
+  flex: 1;
+  background-color: #f5f4f2;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mobile-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 8px 8px 20px #4665ec;
+}
+
+.mobile-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile items - vertical stack */
+.mobile-item-vertical {
+  display: block;
+  width: 100%;
+  background-color: #f5f4f2;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mobile-item-vertical:hover {
+  transform: translateY(-5px);
+  box-shadow: 8px 8px 20px #4665ec;
+}
+
+.mobile-item-vertical img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+}
+
+/* Logo at bottom */
+.logo1 {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 80px 20px 40px 20px;
+  font-size: 120px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* ===== MOBILE RESPONSIVE STYLES ===== */
+
+/* Large tablets (1200px and below) */
+@media (max-width: 1200px) {
+  .custom-grid {
+    flex-wrap: wrap;
+  }
+  
+  .column-2 {
+    flex: 1;
+  }
+
+  .logo1 {
+    font-size: 80px;
+  }
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+  .custom-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .column-1,
+  .column-2,
+  .column-3 {
+    flex: 1;
+    width: 100%;
+  }
+}
+
+/* Tablets and phones (768px and below) */
+@media (max-width: 768px) {
+
+  /* Content */
+  .mobile-content {
+    padding: 0 20px;
+    margin-top: 20px;
+  }
+
+  .mobile-content h1 {
+    font-size: 22px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  /* Grid */
+  .custom-grid {
+    padding: 0 20px 100px 20px;
+    gap: 30px;
+  }
+
+  .column-1,
+  .column-2,
+  .column-3 {
+    gap: 30px;
+  }
+
+  /* Mobile pairs stack vertically on tablet */
+  .mobile-pair {
+    flex-direction: row; /* Keep side-by-side */
+    gap: 20px;
+    justify-content: center; /* Center the pair together */
+  }
+
+  /* Limit mobile mockup width on tablet/mobile */
+  .mobile-item,
+  .mobile-item-vertical {
+    max-width: 250px; /* Smaller so two fit side-by-side */
+  }
+
+  /* Logo */
+  .logo1 {
+    font-size: 60px;
+    padding: 60px 15px 30px 15px;
+  }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+
+  /* Content */
+  .mobile-content {
+    padding: 0 15px;
+  }
+
+  .mobile-content h1 {
+    font-size: 18px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  /* Grid */
+  .custom-grid {
+    padding: 0 15px 80px 15px;
+    gap: 25px;
+  }
+
+  .column-1,
+  .column-2,
+  .column-3 {
+    gap: 25px;
+  }
+
+  /* Mobile pair */
+  .mobile-pair {
+    gap: 20px;
+    justify-content: center;
+    flex-direction: row; /* Keep side-by-side on mobile too */
+  }
+
+  /* Smaller mobile mockups on phone screens */
+  .mobile-item,
+  .mobile-item-vertical {
+    max-width: 150px; /* Small enough so two fit on phone screens */
+  }
+
+  /* Logo */
+  .logo1 {
+    font-size: 30px;
+    padding: 40px 10px 20px 10px;
+    letter-spacing: 2px;
+  }
+}
