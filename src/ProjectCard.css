@@ -1,0 +1,95 @@
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 56px 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-sunken);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.8s var(--ease-out);
+}
+
+/* Portrait screenshots: show the whole screen instead of cropping */
+.card--mobile .card-media img {
+  object-fit: contain;
+  object-position: center;
+  padding: 20px;
+}
+
+/* Shown when a project has no cover image yet */
+.card-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--bg) url("./assets/hero-bg.svg") center / cover no-repeat;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.card-placeholder span {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.card:hover .card-placeholder {
+  transform: scale(1.04);
+}
+
+.card:hover .card-media img {
+  transform: scale(1.04);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.card-arrow {
+  font-size: 18px;
+  transition: transform 0.3s var(--ease-out), color 0.3s;
+}
+
+.card:hover .card-arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+
+.card-summary {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.card-stack {
+  margin-top: 14px;
+}

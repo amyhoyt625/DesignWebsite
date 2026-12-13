@@ -1,13 +1,10 @@
-import { Link } from "react-router-dom";
 import "./CameraEditing.css";
-import MobileNav from "./MobileNav";
 
-export default function Home() {
+export default function CameraEditing() {
   return (
     <>
       {/* SECTION ONE */}
       <div className="camera-container">
-      <MobileNav logoColor="white" />
 
         <div className="camera-content">
           <h1>Camera and Editing</h1>
@@ -15,6 +12,7 @@ export default function Home() {
           
     <div className="video-container">
       <h3>Videography</h3>
+      <p> Filmed on iPhone and edited with Cap Cut</p>
       <iframe
         width="650"
         height="350"
@@ -32,6 +30,7 @@ export default function Home() {
       {/* SECTION TWO */}
 <div className="section-two-camera">
   <h3>Photography</h3>
+  <p> Taken on Sony Cyber-shot DSC-H200 and Panasonic LUMIX DMC-FH20 </p>
 
     {/* PHOTOGRAPHY GRID */}
     <div className="photo-grid">
@@ -45,13 +44,6 @@ export default function Home() {
   ))}
 </div>
 
-
-  {/* LOGO AT BOTTOM OF SECTION 2 */}
-  <h2 className="logo1">
-    {"HOYT DESIGNS".split("").map((char, i) => (
-      <span key={i}>{char}</span>
-    ))}
-  </h2>
 </div>
 
     </>

@@ -1,110 +1,76 @@
-.detail-container {
-  background-color: #161616;
-  color: #f5f4f2;
-  min-height: 100vh;
-  padding: 20px;
+.detail-head {
+  margin-top: 40px;
 }
 
-.detail-content {
-  max-width: 1200px;
-  margin: 0 auto;
+.detail-stack {
+  margin-top: 28px;
 }
 
-.back-link {
-  color: #f5f4f2;
-  text-decoration: none;
-  display: inline-block;
-  margin-bottom: 20px;
-  transition: opacity 0.3s;
+.detail-link {
+  margin-top: 28px;
 }
 
-.back-link:hover {
-  opacity: 0.7;
-}
-
-.detail-content h1 {
-  color: #f5f4f2;
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-}
-
-.project-description {
-  color: #f5f4f2;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin-bottom: 30px;
+.detail-media {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(48px, 7vw, 80px);
 }
 
 .detail-image {
   width: 100%;
-  max-width: 800px;
-  height: auto;
-  border-radius: 8px;
-  margin-bottom: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-sunken);
 }
 
-.logo1 {
-  text-align: center;
-  color: #f5f4f2;
-  font-size: 2rem;
-  letter-spacing: 0.2em;
-  margin-top: 40px;
+/* Portrait screenshots: don't stretch them full-width */
+.detail-media--mobile .detail-image {
+  width: auto;
+  max-width: min(100%, 420px);
+  max-height: 85vh;
+  margin-inline: auto;
 }
 
-.project-link {
-  color: #4665ec;
+.figma-embed-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-sunken);
+}
+
+.figma-embed-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.detail-next {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: clamp(64px, 9vw, 112px);
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  color: inherit;
   text-decoration: none;
-  transition: opacity 0.3s;
-  display: block;
-  margin-bottom: 30px;
-  font-size: 1.1rem;
-  font-weight: 500;
 }
 
-.project-link:hover {
-  opacity: 0.7;
-  text-decoration: underline;
+.detail-next-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  transition: color 0.25s;
 }
 
-/* Mobile Navigation - 768px and below */
-@media (max-width: 768px) {
-  .detail-content h1 {
-    font-size: 2rem;
-  }
-  
-  .project-description {
-    font-size: 1rem;
-  }
-
-  .detail-image {
-    width: 80%;
-  }
-  
-  .logo1 {
-    font-size: 1.5rem;
-  }
+.detail-next:hover .detail-next-title {
+  color: var(--accent);
 }
 
-/* Extra Small Mobile - 480px and below */
-@media (max-width: 480px) {
-  .detail-container {
-    padding: 15px;
-  }
-  
-  .detail-content h1 {
-    font-size: 1.5rem;
-  }
-  
-  .project-description {
-    font-size: 0.95rem;
-  }
-
-  .detail-image {
-    width: 100%;
-  }
-  
-  .logo1 {
-    font-size: 1.2rem;
-    letter-spacing: 0.15em;
-  }
+.detail-next:hover .arrow {
+  transform: translateX(6px);
 }
